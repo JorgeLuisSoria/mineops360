@@ -29,7 +29,6 @@ scripts/
   (`-d force-app` es obligatorio — `sf` ya no infiere el packageDirectory default de `sfdx-project.json`)
 - Tests LWC: `npm run test:unit`
 - Lint: `npm run lint`
-- Formato: `npm run prettier`
 - Calidad estática (PMD/ESLint/Flow vía Salesforce Code Analyzer): `npm run scan`
   (requiere el plugin: `sf plugins install code-analyzer`, y Java 11+ para el motor PMD)
 
