@@ -57,3 +57,9 @@ Proyecto de un solo dev: no se exige aprobación de PR (GitHub no permite aproba
 
 - `sf project deploy validate/start` sin `-d`/`-x`/`--metadata` falla con "Exactly one of the following must be provided". Ver commit `f5a50f6`.
 - Las 3 orgs (CI, QA, PROD) parten vacías (scaffold SFDX sin metadata real) — hasta que no haya al menos un componente en `force-app`, el paso de deploy falla con `MissingPackageDirectoryError` porque git no versiona carpetas vacías.
+
+## Notas de calidad de código (actualizado 2 dic 2026)
+
+- **Prettier retirado:** el hook `pre-commit` (husky + lint-staged) solo corre ESLint y Jest sobre LWC. En la máquina local, Device Guard bloqueaba el ejecutable de `prettier-plugin-apex`.
+- **Code Analyzer sigue siendo gate** (`--severity-threshold 3`). Una violación High (por ejemplo `ApexCRUDViolation`) se corrige en el código, no se suprime con `NOPMD`.
+- **Aviso pendiente:** GitHub Actions avisa de que Node 20 está obsoleto en `actions/checkout@v4` y `actions/setup-node@v4`. Actualizar en un PR de mantenimiento.
