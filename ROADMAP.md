@@ -38,7 +38,27 @@ Ver [`architecture/data-model.md`](architecture/data-model.md) para el modelo de
 
 ---
 
-## 4. Roadmap semana a semana
+## 3.1 Replanteo (2 dic 2026): desarrollo en solitario
+
+Carlos ya no puede participar por obligaciones personales. Jorge continúa solo hasta el 27 dic. Se prioriza lo que más pesa en el perfil objetivo (Arquitecto de Integración) y se recorta lo que no se alcanza a hacer bien.
+
+**Estado al 2 dic:** modelo de datos, permission sets, 3 LWC y CI/CD completos (v0.1.0 en QA y PROD). Pendiente: seguridad por rol, automatización, Service Cloud, Apex, integraciones y sitio Experience Cloud.
+
+| Semana | Foco | Entregable |
+| ------ | ---- | ---------- |
+| 17 (30 nov-6 dic) | Apex base + Apex REST + Named Credentials | Trigger framework, trigger de `Equipment__c` → `Inspection__c`, endpoint REST de equipos, tests >90% |
+| 18 (7-13 dic) | Callouts: servicio de documentos + Twilio | Queueable al servicio de certificados (mock) y SMS por Case crítico, con `HttpCalloutMock` |
+| 19 (14-20 dic) | Seguridad por rol + validaciones + sitio Experience Cloud en QA | Permission sets por rol, Validation Rules, sitio publicado (checklist de `PRUEBAS_MANUALES_QA_PROD.md`) |
+| 20 (21-27 dic) | Portafolio | README, diagramas, video demo 3-5 min, release `v0.2.0`, publicación en LinkedIn |
+
+**Cambios de alcance:**
+
+- **Servicio Java:** ya no lo construye Carlos. Se sustituye por un mock (Postman Mock Server o WireMock) con el contrato documentado en `architecture/integrations.md`. Un Spring Boot real queda como opcional si sobra tiempo.
+- **Recortados:** Omni-Channel, Knowledge, Entitlements/Milestones, consola avanzada, Territory/Forecasting, simulacro de entrevista cruzada. Quedan como "siguientes pasos" en el README.
+- **Declarativo mínimo conservado:** Validation Rules, un Flow de ejemplo y un dashboard ejecutivo si hay tiempo (semana 19).
+- **Regla:** cada semana cierra con un release a QA aunque quede una feature fuera.
+
+## 4. Roadmap semana a semana (plan original)
 
 ### 🟩 Fase 0 — Setup (antes del lunes 10 de agosto)
 - Crear las 3 orgs Developer Edition gratuitas: CI, QA y PROD (ver [`architecture/ci-cd.md`](architecture/ci-cd.md)).
