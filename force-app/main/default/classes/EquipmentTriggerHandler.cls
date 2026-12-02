@@ -4,8 +4,9 @@
  * pendiente (inspección de entrega) para que el técnico la complete.
  *
  * Bulkificado: una sola DML sin importar cuántos equipos cambien.
- * Corre en modo sistema a propósito: la inspección es un efecto automático
- * del cambio de estado, no una acción del usuario que lo provocó.
+ * El insert corre en modo usuario: quien cambia el estado debe tener permiso
+ * de crear Inspection__c (se concede en los permission sets de los roles que
+ * pueden alquilar). Si no lo tiene, el cambio de estado se bloquea.
  */
 public with sharing class EquipmentTriggerHandler {
   @TestVisible
@@ -28,8 +29,7 @@ public with sharing class EquipmentTriggerHandler {
       }
     }
     if (!inspections.isEmpty()) {
-      // Modo sistema intencional: efecto automático del cambio de estado, no acción del usuario.
-      insert inspections; // NOPMD ApexCRUDViolation
+      insert as user inspections;
     }
   }
 }
