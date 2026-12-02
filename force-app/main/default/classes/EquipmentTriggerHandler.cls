@@ -28,7 +28,8 @@ public with sharing class EquipmentTriggerHandler {
       }
     }
     if (!inspections.isEmpty()) {
-      insert inspections;
+      // Modo sistema intencional: efecto automático del cambio de estado, no acción del usuario.
+      insert inspections; // NOPMD ApexCRUDViolation
     }
   }
 }
