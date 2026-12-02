@@ -1,8 +1,8 @@
 # MineOps360
 
-Plataforma de gestión de alquiler y mantenimiento de equipos y maquinaria para proyectos mineros, construida sobre Salesforce (Sales Cloud + Service Cloud + Experience Cloud) con integraciones a un servicio propio en Java.
+Plataforma de gestión de alquiler y mantenimiento de equipos y maquinaria para proyectos mineros, construida sobre Salesforce (Sales Cloud + Service Cloud + Experience Cloud) con integraciones a Azure Blob Storage y Twilio.
 
-Proyecto de portafolio compartido, construido en sprints semanales simulados con GitHub, por Jorge Soria y Carlos Soria (experto de mantenimiento de maquinaria minera / agente de ventas de andamios Doka & Layher, en transición a Salesforce Developer).
+Proyecto de portafolio construido en sprints semanales simulados con GitHub por Jorge Soria. Nació como proyecto compartido con Carlos Soria (experto de mantenimiento de maquinaria minera y ventas de andamios Doka & Layher), quien aportó el modelo de negocio; desde diciembre 2026 el desarrollo continúa en solitario.
 
 ## 📋 De qué trata
 
@@ -11,7 +11,7 @@ Una empresa minera alquila equipos y maquinaria (andamios, maquinaria pesada, eq
 - **Venta y alquiler** del equipo (Sales Cloud): oportunidades, contratos de alquiler, aprobaciones de descuento.
 - **Mantenimiento y soporte** (Service Cloud): reporte de fallas, asignación a técnicos por especialidad, SLA de respuesta, base de conocimiento, consola de atención con dial.
 - **Autogestión del cliente** (Experience Cloud): un portal donde cada empresa minera ve solo sus propios equipos y contratos, reporta incidencias y descarga certificados de inspección.
-- **Integraciones**: los certificados de inspección se suben/descargan desde un servicio propio en Java conectado a Azure Blob Storage, y las notificaciones críticas de servicio se envían por SMS vía Twilio.
+- **Integraciones**: los certificados de inspección se suben y descargan directo a Azure Blob Storage mediante un SAS firmado desde Apex, y las notificaciones críticas de servicio se envían por SMS vía Twilio.
 
 El proyecto está pensado para reflejar el día a día real de un equipo de implementación Salesforce — modelado de datos, seguridad, automatización declarativa, Apex, integraciones — construido en sprints semanales con Pull Requests, revisiones cruzadas, y un pipeline de CI/CD real sobre 3 orgs (CI, QA, PROD).
 
@@ -22,7 +22,8 @@ La documentación técnica profunda vive en [`architecture/`](architecture/) par
 - [Modelo de datos](architecture/data-model.md) — objetos, relaciones y diagrama ER
 - [Modelo de seguridad](architecture/security-model.md) — roles, OWD, sharing
 - [Alcance por nube](architecture/cloud-scope.md) — Sales / Service / Experience Cloud y stack tecnológico
-- [Integraciones](architecture/integrations.md) — servicio Java, Azure Blob, Twilio
+- [Integraciones](architecture/integrations.md) — Azure Blob con SAS, Apex REST, Twilio
+- [Mapa de código](architecture/code-map.md) — clases Apex, trigger y LWC
 - [Pipeline CI/CD](architecture/ci-cd.md) — workflows, orgs, branch protection
 - [Experience Cloud](architecture/experience-cloud.md) — portal del cliente: qué va en el repo y qué se configura a mano
 

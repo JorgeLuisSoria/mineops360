@@ -1,13 +1,14 @@
 # MineOps360
 
-Plataforma Salesforce (Sales Cloud + Service Cloud + Experience Cloud) para gestión de alquiler/mantenimiento de equipos mineros, con integraciones a un servicio Java propio (Azure Blob, Twilio). Proyecto de portafolio de un solo dev, construido en sprints simulados con Git.
+Plataforma Salesforce (Sales Cloud + Service Cloud + Experience Cloud) para gestión de alquiler/mantenimiento de equipos mineros, con integraciones a Azure Blob (SAS firmado desde Apex), Apex REST y Twilio. Proyecto de portafolio de un solo dev, construido en sprints simulados con Git.
 
 Para contexto de negocio y decisiones de diseño, lee bajo demanda (no cargar todo de una):
 
 - `architecture/data-model.md` — objetos y relaciones
 - `architecture/security-model.md` — roles, OWD, sharing
 - `architecture/cloud-scope.md` — alcance por nube y stack
-- `architecture/integrations.md` — servicio Java, Azure Blob, Twilio
+- `architecture/integrations.md` — Azure Blob con SAS, Apex REST, Twilio
+- `architecture/code-map.md` — mapa de clases Apex, trigger y LWC, y reglas para escribir Apex
 - `architecture/ci-cd.md` — pipeline, orgs, gotchas ya resueltos
 - `architecture/experience-cloud.md` — portal: qué se versiona y qué se configura a mano
 - `ROADMAP.md` — plan semana a semana, quién construye qué
@@ -31,6 +32,8 @@ scripts/
 - Lint: `npm run lint`
 - Calidad estática (PMD/ESLint/Flow vía Salesforce Code Analyzer): `npm run scan`
   (requiere el plugin: `sf plugins install code-analyzer`, y Java 11+ para el motor PMD)
+- Prettier ya no se usa (se retiró el 2 dic 2026). Los `.cls` se formatean a mano; el hook `pre-commit` solo corre ESLint/Jest sobre LWC.
+- Apex: ver las reglas en `architecture/code-map.md` (modo usuario siempre, sin `NOPMD`, tests con `MineOpsTestUtils`).
 
 ## Flujo de ramas
 

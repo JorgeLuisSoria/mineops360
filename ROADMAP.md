@@ -12,7 +12,7 @@ Una plataforma de **gestión de alquiler y mantenimiento de equipos y maquinaria
 
 - Carlos puede hablar de él en entrevistas con autoridad real (conoce el negocio de memoria, en ambas facetas).
 - Cubre de forma natural Sales Cloud (venta/alquiler), Service Cloud (mantenimiento, incidencias, inspecciones) y Experience Cloud (portal para el cliente minero).
-- El caso de uso de "subir/descargar certificados de inspección" encaja perfecto con el servicio Java que quieren construir.
+- El caso de uso de "subir/descargar certificados de inspección" encaja perfecto con la integración a Azure Blob Storage (originalmente un servicio Java, reemplazado por SAS firmado desde Apex).
 - La variedad de tipos de equipo y de roles (vendedor, técnico, supervisor, cliente externo) da pie natural para trabajar en profundidad **todas las capas del modelo de seguridad de Salesforce**, no solo modelado de datos.
 
 Ver [`architecture/data-model.md`](architecture/data-model.md) para el modelo de datos completo y [`architecture/security-model.md`](architecture/security-model.md) para los roles de negocio usados para modelar seguridad.
@@ -42,23 +42,25 @@ Ver [`architecture/data-model.md`](architecture/data-model.md) para el modelo de
 
 Carlos ya no puede participar por obligaciones personales. Jorge continúa solo hasta el 27 dic. Se prioriza lo que más pesa en el perfil objetivo (Arquitecto de Integración) y se recorta lo que no se alcanza a hacer bien.
 
-**Estado al 2 dic:** modelo de datos, permission sets, 3 LWC y CI/CD completos (v0.1.0 en QA y PROD). Pendiente: seguridad por rol, automatización, Service Cloud, Apex, integraciones y sitio Experience Cloud.
+**Estado al 2 dic:** modelo de datos, permission sets, 3 LWC, CI/CD, trigger handler y Apex REST completos (`v0.2.0` en QA y PROD). Pendiente: Azure Blob con SAS, Twilio, seguridad por rol, validaciones/Flows y sitio Experience Cloud.
 
 | Semana | Foco | Entregable |
 | ------ | ---- | ---------- |
-| 17 (30 nov-6 dic) | Apex base + Apex REST + Named Credentials | Trigger framework, trigger de `Equipment__c` → `Inspection__c`, endpoint REST de equipos, tests >90% |
-| 18 (7-13 dic) | Callouts: servicio de documentos + Twilio | Queueable al servicio de certificados (mock) y SMS por Case crítico, con `HttpCalloutMock` |
+| 17 (30 nov-6 dic) | Apex base + Apex REST ✅ | Trigger de `Equipment__c` → `Inspection__c` y endpoint REST de equipos, publicados en `v0.2.0` (PROD) |
+| 18 (7-13 dic) | Azure Blob con SAS + Twilio | `BlobSasService`, controller y LWC de certificados; SMS por Case crítico con Queueable y `HttpCalloutMock` |
 | 19 (14-20 dic) | Seguridad por rol + validaciones + sitio Experience Cloud en QA | Permission sets por rol, Validation Rules, sitio publicado (checklist de `PRUEBAS_MANUALES_QA_PROD.md`) |
 | 20 (21-27 dic) | Portafolio | README, diagramas, video demo 3-5 min, release `v0.2.0`, publicación en LinkedIn |
 
 **Cambios de alcance:**
 
-- **Servicio Java:** ya no lo construye Carlos. Se sustituye por un mock (Postman Mock Server o WireMock) con el contrato documentado en `architecture/integrations.md`. Un Spring Boot real queda como opcional si sobra tiempo.
+- **Servicio Java:** descartado. Se sustituye por **Azure Blob Storage con un SAS firmado desde Apex** y subida directa desde el LWC (ver `architecture/integrations.md`). Sin backend que mantener.
 - **Recortados:** Omni-Channel, Knowledge, Entitlements/Milestones, consola avanzada, Territory/Forecasting, simulacro de entrevista cruzada. Quedan como "siguientes pasos" en el README.
 - **Declarativo mínimo conservado:** Validation Rules, un Flow de ejemplo y un dashboard ejecutivo si hay tiempo (semana 19).
 - **Regla:** cada semana cierra con un release a QA aunque quede una feature fuera.
 
 ## 4. Roadmap semana a semana (plan original)
+
+> **Histórico.** Este plan original (con Carlos y el servicio Java) quedó reemplazado por la sección 3.1. Se conserva como referencia de lo que se evaluó.
 
 ### 🟩 Fase 0 — Setup (antes del lunes 10 de agosto)
 - Crear las 3 orgs Developer Edition gratuitas: CI, QA y PROD (ver [`architecture/ci-cd.md`](architecture/ci-cd.md)).

@@ -8,4 +8,4 @@
 
 ## Stack tecnológico
 
-Salesforce (Apex, LWC, Flow, SFDX) · Java / Spring Boot · Azure Blob Storage · Twilio API · GitHub Actions · GitHub Projects
+Salesforce (Apex, LWC, Flow, SFDX) · Azure Blob Storage (SAS firmado desde Apex) · Twilio API · GitHub Actions · GitHub Projects

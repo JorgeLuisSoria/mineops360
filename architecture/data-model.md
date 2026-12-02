@@ -61,3 +61,9 @@ erDiagram
 - `Contract_Line__c` es un objeto junction (Master-Detail hacia `Rental_Contract__c` y hacia `Equipment__c`), y resuelve la relación many-to-many: un contrato puede incluir varios equipos, y un equipo puede aparecer en varios contratos a lo largo del tiempo.
 - `Inspection__c` es Master-Detail de `Equipment__c` — el historial de inspecciones no tiene sentido sin su equipo.
 - `Case` usa Record Types para separar "Falla de Equipo", "Solicitud de Mantenimiento" y "Consulta de Contrato", cada uno con su propio Page Layout y proceso de asignación.
+
+## Automatización sobre el modelo
+
+- **Trigger `EquipmentTrigger`:** cuando `Equipment__c.Status__c` pasa a "En Alquiler" se crea una `Inspection__c` con la fecha de hoy (inspección de entrega). Ver `code-map.md`.
+- **`Inspection__c.Certificate_URL__c`:** guardará la URL del blob en Azure **sin** el SAS. Para descargar siempre se genera un SAS de lectura nuevo (ver `integrations.md`).
+- **Validation Rules existentes en `Rental_Contract__c`:** `Active_Requires_End_Date` y `End_Date_After_Start`.
